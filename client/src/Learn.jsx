@@ -7,7 +7,6 @@ const sources = {
   types: 'https://afdc.energy.gov/vehicles/electric',
   basics: 'https://www.epa.gov/greenvehicles/electric-plug-hybrid-electric-vehicles',
   charging: 'https://www.epa.gov/greenvehicles/plug-electric-vehicle-charging-basics',
-  myths: 'https://www.epa.gov/greenvehicles/electric-vehicle-myths',
   benefits: 'https://afdc.energy.gov/fuels/electricity-benefits',
   grid: 'https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php',
   modernization: 'https://www.energy.gov/oe/grid-modernization-and-smart-grid',
@@ -18,7 +17,7 @@ export default function Learn() {
   return <main className="app-shell learn-page reading-page">
     <header className="learn-hero hero page-intro reading-hero">
       <h1 id="learn-title" tabIndex={-1}>Electric vehicles,<br /><em>explained.</em></h1>
-      <p>You plug the car in at night. What happens between the outlet and the wheels?</p>
+      <p>What happens when you plug in an electric car?</p>
       <div className="learn-hero-actions">
         <a className="problem-link" href="#basics">Start with the basics <ArrowIcon direction="down" /></a>
       </div>
@@ -63,29 +62,19 @@ export default function Learn() {
     <section className="learn-section learn-grid" id="electrical-grid" aria-labelledby="learn-grid-title">
       <div className="learn-section-heading">
         <h2 id="learn-grid-title">Behind the plug</h2>
-        <p>The grid connects electricity producers to homes, businesses, and chargers. Operators balance supply and demand continuously to keep the system stable.</p>
+        <p>Your charger gets power from the same grid as your home.</p>
       </div>
       <ol className="learn-grid-flow" aria-label="How electricity reaches your car">
-        <li><strong>Generation</strong><p>Power plants, wind, and solar produce electricity.</p><ArrowIcon /></li>
-        <li><strong>Transmission</strong><p>High-voltage lines carry it over long distances.</p><ArrowIcon /></li>
-        <li><strong>Distribution</strong><p>Transformers lower voltage; local lines serve your neighborhood.</p><ArrowIcon /></li>
-        <li><strong>Charging</strong><p>Your vehicle draws electricity to recharge its battery.</p></li>
+        <li><strong>Power sources</strong><p>Power plants, wind turbines, and solar panels make electricity.</p><ArrowIcon /></li>
+        <li><strong>Long-distance lines</strong><p>High-voltage lines carry power from where it’s made to towns and cities.</p><ArrowIcon /></li>
+        <li><strong>Local lines</strong><p>Transformers lower the voltage so local lines can deliver power to homes.</p><ArrowIcon /></li>
+        <li><strong>Charging</strong><p>Your car uses that electricity to recharge its battery.</p></li>
       </ol>
       <div className="learn-card-grid">
-        <article className="learn-card"><h3>When everyone plugs in after work</h3><p>EV charging adds demand. Many cars charging together can strain local transformers and lines, especially when buildings also need power. Having enough electricity overall doesn’t guarantee enough capacity on every street.</p></article>
-        <article className="learn-card"><h3>Aging equipment and outages</h3><p>Older lines and equipment need replacement. Storms can interrupt service, including charging. Stronger infrastructure, sensors, and controls can help utilities detect problems and restore power faster.</p></article>
-        <article className="learn-card"><h3>Connecting cleaner power</h3><p>New wind and solar projects may need transmission lines to reach customers. Approving routes and deciding who pays can slow construction. Storage and a more flexible grid help make better use of available electricity.</p></article>
+        <article className="learn-card"><h3>When everyone plugs in</h3><p>Lots of cars charging at once can strain the lines and transformers in your neighborhood. If your utility charges less at night, you can set your car to charge then.</p></article>
+        <article className="learn-card"><h3>Power outages</h3><p>Storms can knock out power to chargers. Replacing worn equipment helps prevent some outages.</p></article>
+        <article className="learn-card"><h3>Adding wind and solar</h3><p>New wind and solar projects may need power lines to reach homes. Approving and building those lines takes time.</p></article>
       </div>
-      <div className="learn-grid-response">
-        <h3>Can the car wait until midnight?</h3>
-        <p>Utilities can upgrade equipment and coordinate charging with available capacity. Managed charging shifts when cars charge or adjusts their charging power, while allowing time for the next trip. It can reduce peaks and the need for some upgrades.</p>
-        <p>At home, check your utility’s off-peak hours or managed-charging program and use your car’s charging schedule when it fits your needs. Off-peak pricing and cleaner electricity don’t always line up; the best time varies by location.</p>
-      </div>
-    </section>
-
-    <section className="learn-impact" aria-labelledby="learn-impact-title">
-      <div><h2 id="learn-impact-title">No tailpipe.<br />Still a footprint.</h2></div>
-      <div className="learn-impact-copy"><p>Making an EV, especially its battery, creates emissions. Generating its electricity can create emissions too.</p><p>Over their lifetime, EVs typically produce fewer greenhouse gas emissions than comparable gas cars. The result depends on battery size, vehicle efficiency, electricity sources, and miles driven.</p><a href="/info#fit">Explore the carbon break-even simulator <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section className="learn-section learn-faq" id="questions" aria-labelledby="learn-faq-title">
@@ -108,7 +97,6 @@ export default function Learn() {
         <li><a href={sources.grid} target="_blank" rel="noreferrer">EIA · Delivery of Electricity to Consumers <ArrowIcon direction="external" /></a><span>Generation, transmission, and distribution.</span></li>
         <li><a href={sources.modernization} target="_blank" rel="noreferrer">US DOE · Grid Modernization and the Smart Grid <ArrowIcon direction="external" /></a><span>Grid infrastructure, reliability, and modernization.</span></li>
         <li><a href={sources.managedCharging} target="_blank" rel="noreferrer">US DOE · Managed EV Charging for Federal Fleets <ArrowIcon direction="external" /></a><span>Coordinating charging with available capacity and reducing peak demand.</span></li>
-        <li><a href={sources.myths} target="_blank" rel="noreferrer">US EPA · Electric Vehicle Myths <ArrowIcon direction="external" /></a><span>Battery production, electricity generation, and lifetime emissions.</span></li>
         <li><a href={sources.benefits} target="_blank" rel="noreferrer">US DOE · Electric Vehicle Benefits and Considerations <ArrowIcon direction="external" /></a><span>Ownership costs, charging access, and battery considerations.</span></li>
       </ol>
     </AnimatedDetails>

@@ -9,9 +9,14 @@ test.beforeEach(async ({ page }) => {
 
 test('follow Compare by keyboard and apply a saved state rate', async ({ page }) => {
   await page.goto('/learn')
-  await page.getByRole('link', { name: 'Compare', exact: true }).press('Enter')
+  const compareLink = page.getByRole('link', { name: 'Compare', exact: true })
+  await compareLink.focus()
+  await expect(compareLink).toHaveCSS('outline-style', 'solid')
+  await compareLink.press('Enter')
   await expect(page).toHaveTitle('EV vs Gas Cost & Carbon Calculator — Group9')
-  await expect(page.locator('#guide-title')).toBeFocused()
+  const heading = page.locator('#guide-title')
+  await expect(heading).toBeFocused()
+  await expect(heading).toHaveCSS('outline-style', 'none')
   await page.locator('#rate-state').selectOption('CA')
   await page.getByRole('button', { name: 'Use this rate in the calculator' }).click()
   await expect(page.locator('#electricity')).toHaveValue(String(rates.states.CA.price))

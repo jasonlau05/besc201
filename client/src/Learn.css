@@ -35,12 +35,7 @@
 .learn-grid-flow strong { color: var(--color-primary-dark); font-size: 16px; font-weight: 600; }
 .learn-grid-flow p { margin: 8px 0 0; font-size: 14px; line-height: 1.7; }
 .learn-grid-flow .reading-arrow { position: absolute; top: 3px; right: -16px; color: var(--color-primary); }
-.learn-grid-response { max-width: 75ch; margin-top: 40px; }
-.learn-grid-response p { margin: 0 0 16px; }
 .learn-page p a { color: var(--color-primary); text-underline-offset: 4px; }
-.learn-impact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; padding: 48px; margin: 0; background: var(--color-surface-warm); border-radius: 12px; }
-.learn-impact-copy p { margin: 0 0 20px; }
-.learn-impact-copy > a { color: var(--color-primary); text-underline-offset: 4px; }
 .learn-faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
 .learn-faq .learn-section-heading { margin: 0; }
 .learn-faq-list { min-width: 0; }
@@ -56,7 +51,6 @@
   .learn-intro { gap: 32px; }
   .learn-type { grid-template-columns: 170px minmax(0, 1fr); gap: 20px 32px; }
   .learn-type-note { grid-column: 2; padding: 0; }
-  .learn-impact { gap: 32px; padding: 32px; }
   .learn-faq { grid-template-columns: 1fr 1.4fr; gap: 32px; }
 }
 @media (max-width: 720px) {
@@ -71,6 +65,5 @@
   .learn-type { grid-template-columns: 1fr; gap: 16px; padding-block: 28px; }
   .learn-type-note { grid-column: auto; }
   .learn-card-grid { grid-template-columns: 1fr; gap: 28px; }
-  .learn-impact { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; }
   .learn-faq { grid-template-columns: 1fr; gap: 24px; }
 }

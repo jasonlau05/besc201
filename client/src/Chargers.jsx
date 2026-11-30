@@ -146,7 +146,7 @@ export default function Chargers() {
         <div className="wrap charger-wrap">
           <header className="charger-intro hero-text">
             <h1 id="charger-title" tabIndex={-1}>EV chargers near me</h1>
-            <p className="hero__lead">Where are you headed? Look up public chargers near home or along your next U.S. road trip.</p>
+            <p className="hero__lead">Look up public chargers near home or along your next U.S. road trip.</p>
           </header>
 
           <form className="charger-search" action="/api/charging-locations" method="get" onSubmit={submit} noValidate role="search" aria-label="Find nearby EV chargers" aria-describedby="charger-search-status">

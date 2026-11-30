@@ -59,7 +59,6 @@ html:has(.reading-page) { scroll-behavior: smooth; }
 }
 .reading-page h1[id] { scroll-margin-top: 16px; }
 .reading-page section[id] { scroll-margin-top: calc(16px - var(--reading-space)); }
-.reading-page .learn-impact-copy > a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; }
 .reading-page details.guide-sources { margin: 40px 0; padding: 8px 0; }
 .reading-page .guide-sources summary { min-height: 44px; padding: 12px 0; color: var(--color-primary-dark); font-size: 14px; font-weight: 500; line-height: 1.5; cursor: pointer; }
 .guide-sources a { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }

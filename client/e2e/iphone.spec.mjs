@@ -48,7 +48,7 @@ test('rotate from the cutaway, switch tabs and type a question', async ({ page }
   expect(errors).toEqual([])
 })
 
-test('learn page: hero cta, animated details accordions, and link to carbon simulator', async ({ page }) => {
+test('learn page: basics, FAQs, and guide link without the footprint section', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/')
@@ -65,15 +65,24 @@ test('learn page: hero cta, animated details accordions, and link to carbon simu
   // Check energy flow SVG diagram is present
   await expect(page.locator('.learn-energy-flow svg')).toHaveCount(3)
 
+  const grid = page.getByRole('region', { name: 'Behind the plug' })
+  const steps = grid.getByRole('list', { name: 'How electricity reaches your car' })
+  await expect(steps.getByRole('listitem')).toHaveText([
+    /^Power sources/, /^Long-distance lines/, /^Local lines/, /^Charging/,
+  ])
+  await expect(grid.getByText('If your utility charges less at night', { exact: false })).toBeVisible()
+
   // Expand an FAQ item via touch tap
   const faqSummary = page.getByText('What affects an EV’s range?')
   await faqSummary.tap()
   await expect(page.getByText('Speed, temperature, cabin heating')).toBeVisible()
 
-  // Tap link to carbon simulator on Compare page
-  await page.getByRole('link', { name: 'Explore the carbon break-even simulator' }).tap()
-  await expect(page).toHaveURL(/\/info#fit$/)
-  await expect(page.locator('#fit')).toBeInViewport()
+  await expect(page.getByRole('heading', { name: /Still a footprint/ })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Explore the carbon break-even simulator' })).toHaveCount(0)
+
+  await page.getByRole('link', { name: 'Explore the EV guide' }).tap()
+  await expect(page).toHaveURL(/\/info$/)
+  await expect(page.locator('#guide-title')).toBeInViewport()
   expect(errors).toEqual([])
 })
 
