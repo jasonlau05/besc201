@@ -12,6 +12,54 @@ test('a fresh presentation link shows the mission and all tabs before hydration'
   await expect(page.locator('#guide-title')).toBeInViewport()
 })
 
+test('mobile tab taps keep the route, heading, and highlight in sync', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/learn')
+
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  const learn = nav.getByRole('link', { name: 'Learn', exact: true })
+  const compare = nav.getByRole('link', { name: 'Compare', exact: true })
+  const expectTab = async (tab, path, heading) => {
+    await expect(page).toHaveURL(path)
+    await expect(page.locator(heading)).toBeVisible()
+    await expect(nav.locator('[aria-current="page"]')).toHaveCount(1)
+    await expect(tab).toHaveAttribute('aria-current', 'page')
+    const offset = await tab.evaluate(link => {
+      const center = element => {
+        const bounds = element.getBoundingClientRect()
+        return bounds.left + bounds.width / 2
+      }
+      return center(link.closest('nav').querySelector('.nav-tab-indicator')) - center(link)
+    })
+    expect(Math.abs(offset)).toBeLessThan(1)
+  }
+
+  await expect(nav).toHaveAttribute('data-measured', '')
+  await expectTab(learn, '/learn', '#learn-title')
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }))
+  await expect(nav).toHaveAttribute('data-compact', '')
+
+  // A touch can end on the tab without the browser delivering its follow-up click.
+  await nav.evaluate(element => element.addEventListener('click', event => {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }, { capture: true, once: true }))
+  await compare.tap()
+  await expectTab(compare, '/info', '#guide-title')
+  await expect(page.locator('#guide-title')).toBeFocused()
+
+  await learn.tap()
+  await expectTab(learn, '/learn', '#learn-title')
+  await page.goBack()
+  await expectTab(compare, '/info', '#guide-title')
+  await page.goForward()
+  await expectTab(learn, '/learn', '#learn-title')
+
+  const bounds = await compare.boundingBox()
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y - 2)
+  await expectTab(learn, '/learn', '#learn-title')
+})
+
 test('rotate from the cutaway, switch tabs and type a question', async ({ page }) => {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

@@ -13,10 +13,13 @@ html:has(.reading-page) { scroll-behavior: smooth; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  padding: min(var(--site-intro-offset), 56px) 0 0;
+  text-align: left;
+}
+.reading-page .reading-hero:not(.page-intro) {
   min-height: calc(100vh - var(--site-header-height));
   min-height: calc(100dvh - var(--site-header-height));
-  padding: var(--site-intro-offset) 0 0;
-  text-align: left;
+  padding-top: var(--site-intro-offset);
 }
 .reading-page .site-footer .brand span { color: #a84f31; }
 .reading-page .reading-hero > h1 {
@@ -87,10 +90,13 @@ html:has(.reading-page) { scroll-behavior: smooth; }
 .reading-page .guide-control input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--reading-border); }
 .reading-page .guide-control input::-moz-range-progress { height: 4px; background: var(--color-primary); }
 .reading-page .guide-control input::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--color-surface); border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+@media (min-height: 800px) {
+  .reading-page .reading-hero.page-intro { padding-block: var(--site-intro-offset) 48px; }
+}
 @media (max-width: 720px) {
-  /* Keep tab-bar clearance below the hero content. */
-  .reading-page .reading-hero { padding-bottom: var(--mobile-tabs-clearance); }
-  .reading-page .reading-hero :is(.learn-hero-actions, .guide-primary) { margin-bottom: 40px; }
+  .reading-page .reading-hero:not(.page-intro) { padding-bottom: var(--mobile-tabs-clearance); }
+  .reading-page .reading-hero:not(.page-intro) .guide-primary { margin-bottom: 40px; }
+  .reading-page .reading-hero.page-intro :is(.learn-hero-actions, .guide-primary) { margin-top: 24px; }
   .reading-page .reading-hero > p { margin-top: 24px; font-size: 16px; }
   .reading-page :is(.problem-link, .guide-primary) { max-width: 100%; white-space: normal; }
 }

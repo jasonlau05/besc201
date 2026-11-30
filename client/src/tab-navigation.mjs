@@ -145,10 +145,16 @@ export function createTabNavigation(nav) {
   function pointerDown(event) {
     if (!mobile.matches || !event.isPrimary || event.button !== 0 || modified(event) || gesture) return
     ignoreClickUntil = 0
-    measure()
-    const index = Math.round(progressAt(event.clientX))
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false }
-    moveTo(index)
+    const tapLink = event.pointerType === 'touch' ? event.target.closest('a[href]') : null
+    // Suppress the compatibility mouse focus after the tap focuses the new heading.
+    if (tapLink) event.preventDefault()
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      tapLink,
+      dragging: false,
+    }
   }
 
   function pointerMove(event) {
@@ -177,22 +183,22 @@ export function createTabNavigation(nav) {
 
   function pointerUp(event) {
     if (!gesture || gesture.id !== event.pointerId) return
-    measure()
-    if (!gesture.dragging && (event.clientY < bounds.top - 20 || event.clientY > bounds.bottom + 20 ||
-        event.clientX < bounds.left - 20 || event.clientX > bounds.right + 20)) {
-      cancel(event)
-      return
+    const { dragging, tapLink } = gesture
+    let link
+    if (dragging) {
+      measure()
+      link = links[Math.round(progressAt(event.clientX))]
+      moveTo(selected)
+    } else if (tapLink && !modified(event)) {
+      // Check where the finger ended because touch capture can keep the original event target.
+      const releasedLink = document.elementFromPoint(event.clientX, event.clientY)?.closest('a[href]')
+      if (releasedLink === tapLink) link = tapLink
     }
-    // Let Safari deliver a normal link click after touch focus has settled.
-    if (!gesture.dragging) {
-      release()
-      return
-    }
-    const index = Math.round(progressAt(event.clientX))
-    ignoreClickUntil = performance.now() + 400
     release()
-    moveTo(index)
-    navigate(links[index].getAttribute('href'))
+    if (!link) return
+    // A completed touch or drag can still be followed by a compatibility click.
+    ignoreClickUntil = performance.now() + 400
+    activate(link)
   }
 
   function pointerLeave(event) {
@@ -206,18 +212,22 @@ export function createTabNavigation(nav) {
     }
   }
 
+  function activate(link) {
+    expand()
+    navigate(link.getAttribute('href'))
+  }
+
   function click(event) {
+    if (event.defaultPrevented || event.button !== 0 || modified(event)) return
     if (event.detail > 0 && performance.now() < ignoreClickUntil) {
       event.preventDefault()
       event.stopPropagation()
       return
     }
     const link = event.target.closest('a[href]')
-    if (!link || !nav.contains(link) || event.defaultPrevented || event.button !== 0 || modified(event)) return
+    if (!link || !nav.contains(link)) return
     event.preventDefault()
-    expand()
-    moveTo(links.indexOf(link))
-    navigate(link.getAttribute('href'))
+    activate(link)
   }
 
   function keyDown(event) {

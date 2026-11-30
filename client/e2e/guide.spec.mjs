@@ -7,6 +7,21 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort())
 })
 
+test('Learn and Compare show content below the intro on arrival', async ({ page }) => {
+  for (const [path, firstContent] of [['/learn', 'What turns the wheels?'], ['/info', 'median rated EV range']]) {
+    await page.goto(path)
+    await page.evaluate(async () => { await document.fonts.ready })
+
+    const visible = await page.getByText(firstContent, { exact: true }).evaluate(content => {
+      const nav = document.querySelector('.site-header .nav-links')
+      const visibleBottom = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : window.innerHeight
+      const bounds = content.getBoundingClientRect()
+      return window.scrollY === 0 && bounds.bottom <= visibleBottom
+    })
+    expect(visible).toBe(true)
+  }
+})
+
 test('follow Compare by keyboard and apply a saved state rate', async ({ page }) => {
   await page.goto('/learn')
   const compareLink = page.getByRole('link', { name: 'Compare', exact: true })
