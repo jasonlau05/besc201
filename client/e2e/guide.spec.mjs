@@ -57,6 +57,26 @@ test('show the rate skeleton when switching states with saved rates and reduced 
   expect(rateRequests).toBe(1)
 })
 
+test('the Model Y checkout label fits on one line', async ({ page }) => {
+  await page.goto('/info')
+  await page.evaluate(async () => { await document.fonts.ready })
+
+  const checkout = page.getByRole('link', { name: 'Help Elon buy his 5th superyacht' })
+  const { lines, fits } = await checkout.evaluate(link => {
+    const range = document.createRange()
+    range.selectNodeContents(link)
+    const text = range.getBoundingClientRect()
+    const button = link.getBoundingClientRect()
+    const panel = link.closest('section').getBoundingClientRect()
+    return {
+      lines: range.getClientRects().length,
+      fits: text.left >= button.left && text.right <= button.right && button.right <= panel.right,
+    }
+  })
+  expect(lines).toBe(1)
+  expect(fits).toBe(true)
+})
+
 test('find chargers, select a station and change search radius', async ({ page }) => {
   await page.goto('/chargers')
   await page.locator('#charger-address').fill('Chicago')

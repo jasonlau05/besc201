@@ -52,7 +52,7 @@ export default function Info() {
     }} />
 
     <section className="guide-section planet-section" id="footprint" aria-labelledby="footprint-title">
-      <div className="guide-section-heading"><h2 id="footprint-title">No exhaust. Still a footprint.</h2><p>The whole lifecycle matters, from making the battery to the electricity you use.</p></div>
+      <div className="guide-section-heading"><h2 id="footprint-title">Where EV emissions come from</h2><p>The whole lifecycle matters, from making the battery to the electricity you use.</p></div>
       <div className="lifecycle">
         <article><span>01</span><h3>Build</h3><p>Battery manufacturing can give an EV a larger footprint before its first mile.</p></article>
         <span className="lifecycle-arrow"><ArrowIcon /></span>

@@ -95,6 +95,7 @@
 .myth-card-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; color: var(--color-primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .guide-next { display: flex; align-items: center; justify-content: space-between; gap: 48px; margin-top: var(--reading-space); padding: 40px; border-radius: 12px; background: var(--color-surface-green); }
 .guide-next p { margin: 0; color: var(--reading-muted); font-size: 15px; line-height: 1.8; }
+.info-page .guide-next > .guide-primary { white-space: nowrap; }
 @media (max-width: 1023px) {
   .guide-panel, .carbon-result, .cost-result, .location-result { padding: 28px; }
   .guide-myth-card { padding: 24px; }
@@ -116,6 +117,10 @@
   .lifecycle { flex-direction: column; gap: 20px; }
   .lifecycle-arrow { align-self: flex-start; rotate: 90deg; margin-left: 7px; }
   .guide-next { flex-direction: column; align-items: flex-start; gap: 28px; padding: 32px 24px; }
+}
+@media (max-width: 360px) {
+  .guide-next { padding-inline: 16px; }
+  .info-page .guide-next > .guide-primary { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
