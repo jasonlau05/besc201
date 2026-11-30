@@ -2,6 +2,7 @@ import AnimatedDetails from './AnimatedDetails'
 import { useEffect, useState } from 'react'
 import { lookupRates, ratesClient } from './electricity-rates-client.mjs'
 
+const SKELETON_DURATION_MS = 500
 const states = 'AL:Alabama|AK:Alaska|AZ:Arizona|AR:Arkansas|CA:California|CO:Colorado|CT:Connecticut|DE:Delaware|DC:District of Columbia|FL:Florida|GA:Georgia|HI:Hawaii|ID:Idaho|IL:Illinois|IN:Indiana|IA:Iowa|KS:Kansas|KY:Kentucky|LA:Louisiana|ME:Maine|MD:Maryland|MA:Massachusetts|MI:Michigan|MN:Minnesota|MS:Mississippi|MO:Missouri|MT:Montana|NE:Nebraska|NV:Nevada|NH:New Hampshire|NJ:New Jersey|NM:New Mexico|NY:New York|NC:North Carolina|ND:North Dakota|OH:Ohio|OK:Oklahoma|OR:Oregon|PA:Pennsylvania|RI:Rhode Island|SC:South Carolina|SD:South Dakota|TN:Tennessee|TX:Texas|UT:Utah|VT:Vermont|VA:Virginia|WA:Washington|WV:West Virginia|WI:Wisconsin|WY:Wyoming'.split('|').map(s => s.split(':'))
 const month = period => new Date(`${period}-01T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
@@ -30,6 +31,15 @@ export default function ElectricityRates({ efficiency, appliedRate, onAppliedRat
   // loadDataset reads that cache after hydration.
   const [resource, setResource] = useState({ dataset: null, loading: true, error: '' })
   const [retry, setRetry] = useState(0)
+  const [revealedKey, setRevealedKey] = useState(null)
+  const revealKey = `${state}:${retry}`
+
+  useEffect(() => {
+    // Switching states uses the local dataset. This delay only controls the skeleton.
+    const timer = window.setTimeout(() => setRevealedKey(revealKey), SKELETON_DURATION_MS)
+    return () => window.clearTimeout(timer)
+  }, [revealKey])
+
   useEffect(() => {
     let active = true
     ratesClient.loadDataset({ force: retry > 0 })
@@ -41,10 +51,11 @@ export default function ElectricityRates({ efficiency, appliedRate, onAppliedRat
   const data = lookupRates(resource.dataset, state)
   const isApplied = Boolean(data && appliedRate?.state === data.state && appliedRate?.price === data.price)
   const maxPrice = data ? Math.max(...data.history.map(row => row.price)) : 1
-  const showSkeleton = !error && loading
+  const showSkeleton = !error && (loading || revealedKey !== revealKey)
   const reload = () => {
     const dataset = ratesClient.peekDataset(true)
     setResource({ dataset, loading: !dataset, error: '' })
+    setRevealedKey(null)
     setRetry(value => value + 1)
   }
 
@@ -57,6 +68,7 @@ export default function ElectricityRates({ efficiency, appliedRate, onAppliedRat
       <div className="guide-panel">
         <label className="guide-field" htmlFor="rate-state">Your state
           <select id="rate-state" value={state} onChange={event => {
+            setRevealedKey(null)
             setState(event.target.value)
             onAppliedRateChange(null)
           }}>

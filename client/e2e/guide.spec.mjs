@@ -18,6 +18,40 @@ test('follow Compare by keyboard and apply a saved state rate', async ({ page })
   await expect(page).toHaveURL(/#cost$/)
 })
 
+test('show the rate skeleton when switching states with saved rates and reduced motion', async ({ page }) => {
+  let rateRequests = 0
+  await page.route('**/api/electricity-rates', route => {
+    rateRequests += 1
+    return route.fulfill({ json: rates })
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.install()
+  await page.goto('/info')
+
+  const result = page.locator('#location .location-result')
+  const skeleton = result.locator('.rate-skeleton')
+  const applyRate = result.getByRole('button', { name: 'Use this rate in the calculator' })
+  await expect(applyRate).toBeVisible()
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
+
+  await page.getByLabel('Your state').selectOption('CA')
+  await expect(result).toHaveAttribute('aria-busy', 'true')
+  await expect(skeleton).toBeVisible()
+  const shimmer = await skeleton.locator('.rate-skeleton-block').first().evaluate(block =>
+    getComputedStyle(block, '::after').animationName)
+  expect(shimmer).toBe('none')
+  await expect(applyRate).toBeHidden()
+  await page.clock.runFor(499)
+  await expect(skeleton).toBeVisible()
+
+  await page.clock.runFor(1)
+  await expect(result).toHaveAttribute('aria-busy', 'false')
+  await expect(skeleton).toBeHidden()
+  await expect(result.getByText('¢ per kWh in California')).toBeVisible()
+  await expect(applyRate).toBeVisible()
+  expect(rateRequests).toBe(1)
+})
+
 test('find chargers, select a station and change search radius', async ({ page }) => {
   await page.goto('/chargers')
   await page.locator('#charger-address').fill('Chicago')
