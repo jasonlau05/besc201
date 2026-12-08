@@ -5,7 +5,7 @@
   "dataset": "EIA API v2 electricity/retail-sales",
   "sector": "Residential",
   "unit": "cents per kWh",
-  "retrievedAt": "2026-12-06T19:24:14.317Z",
+  "retrievedAt": "2026-12-08T00:37:08.393Z",
   "states": {
     "AL": {
       "period": "2026-09",
